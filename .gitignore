@@ -1,0 +1,64 @@
+## Core LaTeX compilation auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+## Build tool auxiliary files (latexmk, synctex, etc.)
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+## Bibliography auxiliary files (bibtex/biblatex/biber)
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+## Intermediate document files
+*.dvi
+*.xdv
+*-converted-to.*
+
+## Additional package auxiliary files
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lol
+*.loa
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.mw
+*.spl
+*.thm
+*.tdo
+
+## Editor and OS temporary files
+*~
+*.bak
+*.sav
+*.backup
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,314 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Curriculum Vitae Timeline/CV
+% LaTeX Template
+% Version 1.0 (5/23/19)
+%
+% Original author:
+% Carmine Spagnuolo (cspagnuolo@unisa.it) with major modifications by 
+% Vel (vel@LaTeXTemplates.com) and finally by
+% Augusto Cunha (contact@augustoicaro.com)
+%
+% License:
+% The MIT License (see included LICENSE file)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[a4paper]{twentysecondcv} % a4paper or latterpaper
+\usepackage[absolute,overlay]{textpos}
+\usepackage{anyfontsize}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{hyperref}
+
+\newcommand\myfontsize{\fontsize{12pt}{14pt}\selectfont}
+%----------------------------------------------------------------------------------------
+%	 PERSONAL INFORMATION
+%----------------------------------------------------------------------------------------
+
+% If you don't need one or more of the below, just remove the content leaving the command, e.g. \cvnumberphone{}
+
+\profilepic{fototesseraLuca.jpg} % Profile picture
+
+\cvname{Luca Serfilippi} % Your name
+\cvjobtitle{Computer Engineer} % Job title/career
+
+\cvdate{Date of birth : 07/03/1997} % Date of birth
+\cvaddress{Via Pietralata 35, Bologna (BO) 40122 Italy} % Short address/location, use \newline if more than 1 line is required
+\cvnumberphone{+39 3896607202} % Phone number
+\cvsite{} % Personal website
+\cvmail{luca.serfilippi@unibo.it luca.serfilippi@studio.unibo.it} % Email address
+\cvgithub{Lucaserf}
+\cvlinkedin{luca-serfilippi} % Linkedin user account
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	 Profile
+%----------------------------------------------------------------------------------------
+% \profile{Profile}{
+% \vspace{1em} 
+% Computer Engineer specialising in Artificial Intelligence. \\Learning enthusiast about all the scientific fields. 
+%  \vspace{1em} } % To have no About Me section, just remove all the text and leave \aboutme{}
+
+%----------------------------------------------------------------------------------------
+%	 ABOUT ME
+%----------------------------------------------------------------------------------------
+% \aboutme{Languages}{
+% \quad\subsection{Italian} Mothertongue
+% \subsection{English} C1 
+
+% \vspace{1em}
+% } % To have no About Me section, just remove all the text and leave \aboutme{}
+
+%----------------------------------------------------------------------------------------
+%	 Interests
+%----------------------------------------------------------------------------------------
+
+% \interest{Interest}{
+% \quad\subsection{Birthdate} 07/03/1997
+% \subsection{Driving License} Category B
+% \vspace{1em}
+% } 
+
+%----------------------------------------------------------------------------------------
+%	 SKILLS
+%----------------------------------------------------------------------------------------
+
+% Skill bar section, each skill must have a value between 0 an 5 (float)
+%\skills{{Polite/5},{Pursuerofrabbits/4.8}}
+
+%------------------------------------------------
+
+% Skill text section, each skill must have a value between 0 an 5
+%\skillstext{}
+
+%----------------------------------------------------------------------------------------
+
+\makeprofile % Print the sidebar
+
+%----------------------------------------------------------------------------------------
+%	 EXPERIENCE
+%----------------------------------------------------------------------------------------
+
+% \includegraphics[width = 0.5\textwidth,right,trim = {2 5cm 5 5cm}]{logo_europass_1.png}
+\vspace{24em}
+\begin{myfontsize}
+
+% \section{CURRENT OBJECTIVE}
+% \vspace{1em}
+
+% I graduated from the University of Bologna with a Master's degree in Artificial Intelligence where I learned a lot about programming intelligent systems and also a background in automation engineering from my bachelor's degree giving me competencies in both low and high levels software. I am interested in deepening my knowledge in IT engineering, which was a hidden player in both of my previous fields of study, specifically, Cloud Computing and Big Data. I am currently employed at the University of Bologna in the Mobile Middleware Research Group. Now I intend to apply for a PhD in this field of research. I am also interested in Artificial Intelligence, Cyber Security, Automation and Computer simulations.
+
+% \vspace{1em}
+
+\section{WORK EXPERIENCE}
+
+\vspace{1em}
+\begin{twenty}
+    \twentyitem{2026}{Visiting PhD Researcher}{}{Research mobility period abroad @ \textbf{TECNALIA Research \& Innovation} \& \textbf{University of the Basque Country (UPV/EHU)}, Derio / Bilbao, Spain.\\
+    \textit{Research Title}: \textbf{Concept-Based Distillation: Transferring Model Interpretability via Test Concept Activation Vector Matching} | \textit{Host Supervisor}: Prof. Javier Del Ser.
+    }\\
+
+    \twentyitem{2023}{Research Fellow}{}{Research Scholarship @ \textbf{University of Bologna, Dept DISI. of Computer Science and Engineering}.\\
+    \textit{Research Title}: \textbf{Supporto a Servizi Efficienti e Dinamici su Infrastrutture Cloud continuum con tecnologie multicloud e serverless}
+    % The goal is the observability of services deployed in the cloud continuum, I started by testing service implementations orchestrated by Kubernetes in a cluster and installed a service mesh (Istio) to extract data. I am currently testing the latency difference between doing preprocessing at extraction or after the storage of said data. The scholarship is also in collaboration with the company \textit{Imola Informatica}. 
+    }
+\end{twenty}
+
+\section{EDUCATION}
+\vspace{1em}
+
+\begin{twenty} % Environment for a list with descriptions
+    \twentyitem{2023-}{PhD in Computer Science and Engineering} {PhD Student}{@ \textbf{University of Bologna}. \\ 
+    \textit{PhD Title}: \textbf{System Monitoring and Observability: architectures, standards, and practices to empower novel Enterprise applications and Industry 5.0 service} | \textit{Supervisor}: Antonio Corradi. \\ 
+    \textit{Research Period Abroad}: Visiting PhD Researcher @ \textbf{TECNALIA Research \& Innovation} (Derio, Spain), Feb 2026 -- Jul 2026 | \textit{Host Supervisor}: Prof. Javier Del Ser. \\
+    }
+    
+    \twentyitem{2019-2023}{Artificial Intelligence}{Master Engineer}{Master’s degree in Artificial Intelligence @ \textbf{University of Bologna}. \\ \textit{Final Evaluation}: 110/110 cum laude \\
+    % \textit{Main Subjects}: autonomous and adaptive systems, multi-agent systems, complex systems and network science, natural language processing, combinatorial decision-making and optimization, computer vision, deep learning, machine learning, etc...\\ 
+    \textit{Dissertation Title}: \textbf{Deep Reinforcement Learning for Inverse Molecular Design} | \textit{Thesis supervisor}: Mirco Musolesi. \\ 
+    % The thesis consisted of designing an algorithm able to generate a molecular system from scratch targeting a specific desired property, with the objective of giving chemists a new tool for discovering useful molecules.
+    % The problem has been tackled by exploring the state of the art and then proposing novel solutions. We mainly modelled the description of molecules, how to generate them and how to learn from the above-mentioned generations. From the artificial intelligence point of view, we explored generative deep learning and reinforcement learning, from the chemical point of view we modified molecule representations, debugged properties calculation and created ways to evaluate different models.    
+    % We are currently working on the exposition of our proof of concept to show the potentiality of our solution and at the same time testing it on real applications. This has given me some experience in working on a project on its full life cycle, from the idealization to the deployment.
+    }
+\end{twenty}
+
+\begin{twenty}
+    \twentyitem{2016-2019}{Ingegneria dell'Automazione}{Bachelor Engineer}{Bachelor’s degree in Automation Engineering @ \textbf{University of Bologna}.\\ \textit{Final Evaluation}: 105/110 \\
+    % \textit{Main Subjects}: automatic controls, robotics, automatic machines, control systems, electric drives, architectures and programming of electric industrial systems, electronics, mechanics, etc... \\ Every subject of this bachelor's course has been very interesting and gave me a lot of basic knowledge for Engineering. For the thesis I decided to work with architectures and programming of electric industrial systems.\\ 
+    \textit{Dissertation Title}: \textbf{Architettura di sistema del firmware di un nano-drone intelligente e analisi dell'integrabilità in un system on chip ad alta efficienza energetica} | \textit{Thesis Supervisor}: Rossi Davide.\\ 
+    % The thesis consisted in analysing the firmware of a nano-drone, calculating the number of operations per second done by the flight controller and the memory occupation in order to understand if the calculations done by the current hardware could have been transported into a new microcontroller. I mainly learned to read firmware code and understand it in its particulars, how to control a drone and how to fuse data coming from different sensors.
+
+    }
+    
+    % \twentyitem{2011-2016}{Diploma, Electronics Specialization }{ High school}{ITIS "Enrico Mattei", Urbino. \\ \textit{Final Evaluation}: 95/100 \\
+    % % \textit{Dissertation Title}: \textbf{Progettazione e realizzazione di un "sistema di difesa anti-aereo"}. \\ The thesis consisted of creating a structure able to track a flying object in the sky and eventually take it down. The objective was only educational. I learned to design and print 3D objects, acquire data from sensors and control motors to satisfy an objective using a microcontroller and model and analyse electrical systems. 
+	
+
+
+    %\twentyitem{<dates>}{<title>}{<location>}{<description>}
+\end{twenty}
+
+\newpage
+
+
+\section{PROJECTS}
+\vspace{1em}
+
+\begin{twenty}
+    \twentyitem{2026}{Concept-Based Distillation: Transferring Model Interpretability via TCAV Matching}{}{
+Developed a novel Concept-Based Distillation framework (Concept KD) to transfer both predictive capabilities and explainable decision logic from large teacher models to compact student networks.
+
+Formulated a dual-alignment objective integrating Testing with Concept Activation Vectors (TCAV) metrics, penalizing discrepancies in Concept Activation Vector (CAV) directions and TCAV prediction sensitivities.
+
+Demonstrated across textual sentiment analysis (BERT on GoEmotions) and visual classification (MobileNetV1 and ViT on Elements and CelebA) that Concept KD eliminates explanation divergence and stabilizes concept sensitivity while matching baseline distillation accuracy.}
+\end{twenty}
+
+\begin{twenty}
+    \twentyitem{2024}{Context-aware Distributed Drift Detection for Quality-aware,
+Data-Driven Smart City Digital Twins}{}{
+Developed a novel, context-aware algorithm to solve the critical problem of data drift in Smart City machine learning applications, enhancing model reliability.
+
+Engineered the system to leverage local correlations between IoT data sources, enabling it to distinguish true environmental shifts from false positives caused by sensor noise or failures.
+
+Designed and evaluated a decentralized, layered architecture for practical implementation, validating its effectiveness and efficiency using a real-world dataset.}
+\end{twenty}
+
+\begin{twenty}
+    \twentyitem{2024}{Complexity-Driven Policy Optimization (CDPO)}{}{
+Developed a novel reinforcement learning algorithm, CDPO, that enhances agent exploration by replacing the standard entropy bonus in Proximal Policy Optimization (PPO) with a complexity-based regularizer.
+
+The new regularizer guides agents to discover structured and adaptable behaviors by balancing randomness (entropy) with structure (disequilibrium).
+
+Demonstrated empirically that CDPO is significantly more robust to hyperparameter tuning than PPO, particularly in environments requiring sophisticated exploration strategies.}
+\end{twenty}
+
+
+\begin{twenty}
+    \twentyitem{2023}{Quantum Chemistry Driven Molecular Inverse Design with Data-free Reinforcement Learning}{}{
+Engineered a novel, data-free generative model that designs molecules with desired properties by integrating Reinforcement Learning (RL) with on-the-fly Quantum Mechanics (QM) calculations.
+
+Developed a custom five-model RL algorithm to ensure the generation of syntactically valid molecules based on a new SMILES-like encoding.
+
+Demonstrated that the model successfully discovers optimal molecules in known chemical spaces and novel, high-performing molecules in unexplored areas, achieving a significant speed-up over baseline methods.}
+\end{twenty}
+
+
+
+\newpage
+
+
+\section{LANGUAGE SKILLS}
+
+\vspace{1em}
+
+\textbf{English}
+\setlength{\tabcolsep}{7.3pt}
+
+\begin{center}
+\begin{tabular}{ c c c c c}
+ Listening & Reading & SpokenProduction & SpokenInteraction & Writing \\ 
+ C1 & C2 & B2 & B2 & B2
+
+\end{tabular}
+\end{center}
+{\color{blue} \rule{\linewidth}{0.5mm}}
+Levels: A1 and A2: Basic user; B1 and B2: Independent user; C1 and C2: Proficient user
+
+\vspace{1em}
+
+\section{DIGITAL SKILLS}
+\vspace{1em}
+\begin{itemize}
+    \item \textbf{Programming Languages}: Python, C, Matlab, Mathematica, Prolog, MiniZinc, NetLogo.
+    \item \textbf{Cloud}: Docker, Kubernetes.
+    \item \textbf{Computer Applications}: Microsoft Office, CoDeSyS, SolidEdge, \LaTeX.
+    \item \textbf{Operating Systems}:Windows, Linux.
+    \item \textbf{Software Libraries}: torch, tensorflow, numpy, z3-solver, pandas, mesa, nltk, scikit-learn, rdkit, opencv ...
+\end{itemize}
+\vspace{1em}
+
+
+
+
+
+% \footnotesize{ I hereby authorize the use of my personal data in accordance with the GDPR 679/16 - "European General Data Protection Regulation". }
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	 PUBLICATIONS
+%----------------------------------------------------------------------------------------
+
+\section{PUBLICATIONS}
+
+\begin{twentyshort} % Environment for a short list with no descriptions
+	% \twentyitemshort{2026}{\underline{Luca Serfilippi}, Pedro A. Moreno-S\'{a}nchez, Armir Bujari, Antonio Corradi, Javier Del Ser. "\textbf{Concept-Based Distillation: Transferring Model Interpretability via Test Concept Activation Vector Matching}", work in progress.}\\
+    \twentyitemshort{2026}{\underline{Luca Serfilippi}, Giorgio Franceschelli, Antonio Corradi, Mirco Musolesi. "\href{https://arxiv.org/pdf/2509.20509}{\textbf{Complexity-Regularized Proximal Policy Optimization}}", under review.}\\
+    \twentyitemshort{2026}{Francesco Calcagno, \underline{Luca Serfilippi}, Giorgio Franceschelli, Marco Garavelli, Mirco Musolesi, Ivan Rivalta. "\href{https://pubs.acs.org/jctcce/article/22/7/3373/5149862/Quantum-Chemistry-Driven-Molecular-Inverse-Design}{\textbf{Quantum chemistry-driven molecular inverse design of stable isomers with data-free reinforcement learning}}",  Journal of Chemical Theory and Computation.}\\
+    \twentyitemshort{2025}{\underline{Luca Serfilippi}, Armir Bujari, Antonio Corradi. "\href{https://dl.acm.org/doi/pdf/10.1145/3748699.3749824}{\textbf{Context-aware Drift Detection for Quality-aware Data-Driven Smart City Digital Twins}}", full paper, ACM GoodIT.}\\
+	\twentyitemshort{2025}{Andrea Sabbioni, \underline{Luca Serfilippi}, Sofia Montebugnoli, Armir Bujari, Antonio Corradi. "\href{https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11326358}{\textbf{MLCOps: a Platform to Support Cloud Continuum Machine Learning Operations}}", full paper, 30th IEEE Symposium on Computers and Communications (ISCC).}\\
+	
+\end{twentyshort}
+
+%----------------------------------------------------------------------------------------
+%	 OTHER INFORMATION
+%----------------------------------------------------------------------------------------
+
+% \section{Other information}
+
+% \subsection{Review}
+
+% Alice approaches Wonderland as an anthropologist, but maintains a strong sense of noblesse oblige that comes with her class status. She has confidence in her social position, education, and the Victorian virtue of good manners. Alice has a feeling of entitlement, particularly when comparing herself to Mabel, whom she declares has a ``poky little house," and no toys. Additionally, she flaunts her limited information base with anyone who will listen and becomes increasingly obsessed with the importance of good manners as she deals with the rude creatures of Wonderland. Alice maintains a superior attitude and behaves with solicitous indulgence toward those she believes are less privileged.
+
+%----------------------------------------------------------------------------------------
+%	 INTERESTS
+%----------------------------------------------------------------------------------------
+
+% \section{Qualifications}
+
+% \begin{itemize}
+%    \item Proficiency in Linux systems: CentOS, Debian, Ubuntu, Elementary OS.
+%    \item Experience in Bash, Python, C++, R, Vim, Subversion, Git, OpenGL.
+%    \item Experience using Docker and Singularity.
+%    \item Experience in scrum, Jira, Jenkins.
+%    \item Experience in remote access, network management, system administration.
+%    \item Experience in math, statics, algorithms, solving problems, supervised machine learning problems.
+    
+% \end{itemize}
+
+%----------------------------------------------------------------------------------------
+%	 SECOND PAGE EXAMPLE
+%----------------------------------------------------------------------------------------
+
+%% \newpage % Start a new page
+
+%% \makeprofile % Print the sidebar
+
+%\section{Other information}
+
+%\subsection{Review}
+
+%Alice approaches Wonderland as an anthropologist, but maintains a strong sense of noblesse oblige that comes with her class status. She has confidence in her social position, education, and the Victorian virtue of good manners. Alice has a feeling of entitlement, particularly when comparing herself to Mabel, whom she declares has a ``poky little house," and no toys. Additionally, she flaunts her limited information base with anyone who will listen and becomes increasingly obsessed with the importance of good manners as she deals with the rude creatures of Wonderland. Alice maintains a superior attitude and behaves with solicitous indulgence toward those she believes are less privileged.
+
+%\section{Other information}
+
+%\subsection{Review}
+
+%Alice approaches Wonderland as an anthropologist, but maintains a strong sense of noblesse oblige that comes with her class status. She has confidence in her social position, education, and the Victorian virtue of good manners. Alice has a feeling of entitlement, particularly when comparing herself to Mabel, whom she declares has a ``poky little house," and no toys. Additionally, she flaunts her limited information base with anyone who will listen and becomes increasingly obsessed with the importance of good manners as she deals with the rude creatures of Wonderland. Alice maintains a superior attitude and behaves with solicitous indulgence toward those she believes are less privileged.
+
+%----------------------------------------------------------------------------------------
+
+
+% \includegraphics[width = \textwidth,right,trim = {2 5cm 5 5cm}]{signature.png}
+
+\end{myfontsize}
+
+\end{document} 
