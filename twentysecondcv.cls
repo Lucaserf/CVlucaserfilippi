@@ -1,20 +1,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Curriculum Vitae Timeline/CV
-% LaTeX Template
-% Version 1.0 (5/23/19)
-%
-% Original author:
-% Carmine Spagnuolo (cspagnuolo@unisa.it) with major modifications by 
-% Vel (vel@LaTeXTemplates.com) and finally by
-% Augusto Cunha (contact@augustoicaro.com)
-%
-% License:
-% The MIT License (see included LICENSE file)
-%
+% Curriculum Vitae Class
+% Modernized & ATS-safe derivative of Twenty Seconds CV
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\ProvidesClass{twentysecondcv}[2017/01/08 CV class]
-\LoadClass{article}
+\RequirePackage{fix-cm}
+\ProvidesClass{twentysecondcv}[2026/12/26 Modern ATS-safe CV class]
+\LoadClass[10pt]{article}
 \NeedsTeXFormat{LaTeX2e}
 
 %----------------------------------------------------------------------------------------
@@ -24,383 +15,243 @@
 \RequirePackage[sfdefault]{ClearSans}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
+\RequirePackage{microtype}
 \RequirePackage{tikz}
 \RequirePackage{xcolor}
-\RequirePackage[absolute,overlay]{textpos}
-\RequirePackage{ragged2e}
-\RequirePackage{etoolbox}
-\RequirePackage{ifmtarg}
+\RequirePackage{array}
 \RequirePackage{ifthen}
-\RequirePackage{pgffor}
-\RequirePackage{marvosym}
 \RequirePackage{parskip}
-\RequirePackage{fontawesome}    
-\RequirePackage{multicol}
-\RequirePackage{pgf}
+\RequirePackage{fontawesome}
+\RequirePackage{enumitem}
+\RequirePackage{accsupp}
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
-
-\usetikzlibrary{calc}
-\newsavebox\mybox
 
 %----------------------------------------------------------------------------------------
 %	 COLOURS
 %----------------------------------------------------------------------------------------
 
-\definecolor{white}{HTML}{000c66} %dark blue
-\definecolor{gray}{HTML}{4D4D4D} %for highilet words
-\definecolor{sidecolor}{HTML}{729AC7} %green
-% \definecolor{colortextsidebar}{HTML}{74A1AA}
-\definecolor{mainblue}{HTML}{FFFFFF} %white
-\definecolor{maingray}{HTML}{00008B} %blue
-
+\definecolor{cvbanner}{HTML}{13294B}    % deep slate-navy header banner
+\definecolor{cvbadge}{HTML}{23416E}     % subtle icon badge fill inside header
+\definecolor{cvnavy}{HTML}{13294B}      % dark navy for section headings
+\definecolor{cvlink}{HTML}{1E4E8C}      % refined blue for body links
+\definecolor{cvtitleblue}{HTML}{B9D6FB} % crisp light-blue for header job title
+\definecolor{cvsubtext}{HTML}{DFE9F7}   % soft off-white for header subtitle/details
+\definecolor{cvtext}{HTML}{1E242B}      % primary body text
+\definecolor{cvheading}{HTML}{111827}   % dark charcoal for entry titles
+\definecolor{cvmuted}{HTML}{525E6B}     % muted slate for dates, locations, notes
+\definecolor{cvrule}{HTML}{C7D5E5}      % subtle section divider rule
 
 %----------------------------------------------------------------------------------------
-%	 MISC CONFIGURATIONS
-%----------------------------------------------------------------------------------------
-%\renewcommand{\bfseries}{\color{gray}}
-\renewcommand{\bfseries}{\color{gray}} % Make \textbf produce coloured text instead
-%\renewcommand{\textbf}[1]{{\textcolor{gray}#1}} % Make \textbf produce coloured text instead
-
-\pagestyle{empty} % Disable headers and footers
-
-\setlength{\parindent}{0pt} % Disable paragraph indentation
-
-\newcommand{\interestList}[2][ $\cdot $ ]{%
-  \def\nextitem{\def\nextitem{#1}}%
-  \@for \el:=#2\do{\nextitem\el}%
-}
-
-\newcommand{\lateruse}[1]{%
-  \@ifundefined{late@#1}{??}{\@nameuse{late@#1}}%
-}
-\newcommand\laterdef[2]{%
-  \protected@write\@auxout{}{%
-    \global\string\@namedef{late@#1}{#2}%
-  }%
-}
-
-%\newcommand{\makeList}[1]{%
-%\vspace{-1em}
-%\begin{itemize}
-%    \@for \el:=#1\do{%
-%        \item \el%
-%    }%
-%\end{itemize}
-%}
-
-\newcommand{\makeList}[1]{%
-\vspace{-1em}
-\begin{itemize}
-\ls{#1}
-\end{itemize}
-}
-
-\def\ls#1{\lsA#1;;}
-\def\lsA#1;{\ifx;#1;\else \dosomething{#1}\expandafter\lsA\fi}
-\def\dosomething#1{\item #1} 
-%----------------------------------------------------------------------------------------
-%	 SIDEBAR DEFINITIONS
+%	 PAGE GEOMETRY, TYPOGRAPHY & FOOTER
 %----------------------------------------------------------------------------------------
 
-\setlength{\TPHorizModule}{1cm} % Left margin
-\setlength{\TPVertModule}{1cm} % Top margin
+\RequirePackage[left=1.45cm,top=1.10cm,right=1.45cm,bottom=1.20cm,footskip=0.55cm,nohead]{geometry}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\color{cvtext}
+
+% Track total page count without extra packages
+\AtEndDocument{\label{CVLastPage}}
+
+% Subtle footer with candidate name and page X of Y
+\def\@oddfoot{\footnotesize\color{cvmuted}\@cvname\ --- Curriculum Vitae\hfill Page \thepage\ of \pageref*{CVLastPage}}
+\def\@evenfoot{\@oddfoot}
+
+%----------------------------------------------------------------------------------------
+%	 PERSONAL INFORMATION COMMANDS
+%----------------------------------------------------------------------------------------
+
+\def\@cvdate{}
+\def\@cvmail{}
+\def\@cvmailalt{}
+\def\@cvgithub{}
+\def\@cvlinkedin{}
+\def\@cvscholar{}
+\def\@cvorcid{}
+\def\@cvnumberphone{}
+\def\@cvaddress{}
+\def\@profilepic{}
+\def\@cvname{}
+\def\@cvjobtitle{}
+\def\@cvsubtitle{}
+
+\newcommand{\cvdate}[1]{\renewcommand{\@cvdate}{#1}}
+\newcommand{\cvmail}[1]{\renewcommand{\@cvmail}{#1}}
+\newcommand{\cvmailalt}[1]{\renewcommand{\@cvmailalt}{#1}}
+\newcommand{\cvgithub}[1]{\renewcommand{\@cvgithub}{#1}}
+\newcommand{\cvlinkedin}[1]{\renewcommand{\@cvlinkedin}{#1}}
+\newcommand{\cvscholar}[1]{\renewcommand{\@cvscholar}{#1}}
+\newcommand{\cvorcid}[1]{\renewcommand{\@cvorcid}{#1}}
+\newcommand{\cvnumberphone}[1]{\renewcommand{\@cvnumberphone}{#1}}
+\newcommand{\cvaddress}[1]{\renewcommand{\@cvaddress}{#1}}
+\newcommand{\profilepic}[1]{\renewcommand{\@profilepic}{#1}}
+\newcommand{\cvname}[1]{\renewcommand{\@cvname}{#1}}
+\newcommand{\cvjobtitle}[1]{\renewcommand{\@cvjobtitle}{#1}}
+\newcommand{\cvsubtitle}[1]{\renewcommand{\@cvsubtitle}{#1}}
+
+% ATS-safe icon badge (excluded from copied/extracted PDF text via ActualText={})
+% \smash prevents the circular badge from inflating tabular row height & link hitboxes
+\newcommand*\icon[1]{%
+	\BeginAccSupp{method=escape,ActualText={}}%
+	\smash{\tikz[baseline=(char.base)]{%
+		\node[shape=circle, inner sep=0pt, minimum size=11.5pt, fill=cvbadge, text=white] (char) {\fontsize{7pt}{7pt}\selectfont #1};%
+	}}%
+	\EndAccSupp{}%
+}
+
+% Helper macro for the contact table inside the header
+\newcommand{\@contacttable}{%
+	\fontsize{8.1pt}{10pt}\selectfont
+	\renewcommand{\arraystretch}{1.0}%
+	\begin{tabular}{@{}c@{\hspace{0.20cm}}l@{}}
+		\ifthenelse{\equal{\@cvdate}{}}{}{\icon{\faInfoCircle} & \color{cvsubtext}\@cvdate\\\noalign{\vskip 3.6pt}}%
+		\ifthenelse{\equal{\@cvaddress}{}}{}{\icon{\faMapMarker} & \color{cvsubtext}\@cvaddress\\\noalign{\vskip 3.6pt}}%
+		\ifthenelse{\equal{\@cvnumberphone}{}}{}{\icon{\faPhone} & \color{cvsubtext}\@cvnumberphone\\\noalign{\vskip 3.6pt}}%
+		\ifthenelse{\equal{\@cvmail}{}}{}{\icon{\faEnvelope} & \href{mailto:\@cvmail}{\color{cvsubtext}\@cvmail}\ifthenelse{\equal{\@cvmailalt}{}}{}{\color{cvsubtext}\hspace{0.25em}|\hspace{0.25em}\href{mailto:\@cvmailalt}{\color{cvsubtext}\@cvmailalt}}\\\noalign{\vskip 3.6pt}}%
+		\ifthenelse{\equal{\@cvgithub}{}}{}{\icon{\faGithub} & \href{https://github.com/\@cvgithub}{\color{cvsubtext}github.com/\@cvgithub}\\\noalign{\vskip 3.6pt}}%
+		\ifthenelse{\equal{\@cvlinkedin}{}}{}{\icon{\faLinkedin} & \href{https://www.linkedin.com/in/\@cvlinkedin}{\color{cvsubtext}linkedin.com/in/\@cvlinkedin}\\\noalign{\vskip 3.6pt}}%
+		\ifthenelse{\equal{\@cvscholar}{}}{}{\icon{\faGraduationCap} & \href{\@cvscholar}{\color{cvsubtext}Google Scholar}\ifthenelse{\equal{\@cvorcid}{}}{}{\color{cvsubtext}\hspace{0.25em}|\hspace{0.25em}\href{https://orcid.org/\@cvorcid}{\color{cvsubtext}ORCID: \@cvorcid}}\\}%
+	\end{tabular}%
+}
+
+%----------------------------------------------------------------------------------------
+%	 HEADER BANNER LAYOUT (NORMAL FLOW FOR CORRECT ATS READING ORDER)
+%----------------------------------------------------------------------------------------
 
 \newlength\imagewidth
 \newlength\imagescale
-\pgfmathsetlength{\imagewidth}{5cm}
+\pgfmathsetlength{\imagewidth}{3.5cm}
 \pgfmathsetlength{\imagescale}{\imagewidth/600}
 
-
-
-\newlength{\TotalSectionLength}% Define a new length to hold the remaining line width after the section title is printed
-\newlength{\SectionTitleLength} % Define a new length to hold the width of the section title
-\newcommand{\profilesection}[1]{%
-	\setlength\TotalSectionLength{\linewidth}% Set the total line width
-	\settowidth{\SectionTitleLength}{\huge #1 }% Calculate the width of the section title
-	\addtolength\TotalSectionLength{-\SectionTitleLength}% Subtract the section title width from the total width
-	\addtolength\TotalSectionLength{-2.22221pt}% Modifier to remove overfull box warning
-	\vspace{8pt}% Whitespace before the section title
-	{\color{black!80} \huge #1 \rule[0.15\baselineskip]{\TotalSectionLength}{1pt}}% Print the title and auto-width rule
-}
-
-% Define custom commands for CV info
-\newboolean{cv@aboutme}
-\setboolean{cv@aboutme}{false}
-\newboolean{cv@interest}
-\setboolean{cv@interest}{false}
-\newboolean{cv@profile}
-\setboolean{cv@profile}{false}
-\newcommand{\cvdate}[1]{\renewcommand{\cvdate}{#1}}
-\newcommand{\cvmail}[1]{\renewcommand{\cvmail}{#1}}
-\newcommand{\cvgithub}[1]{\renewcommand{\cvgithub}{#1}}
-\newcommand{\cvlinkedin}[1]{\renewcommand{\cvlinkedin}{#1}}
-\newcommand{\cvnumberphone}[1]{\renewcommand{\cvnumberphone}{#1}}
-\newcommand{\cvaddress}[1]{\renewcommand{\cvaddress}{#1}}
-\newcommand{\cvsite}[1]{\renewcommand{\cvsite}{#1}}
-\newcommand{\profilepic}[1]{\renewcommand{\profilepic}{#1}}
-\newcommand{\cvname}[1]{\renewcommand{\cvname}{#1}}
-\newcommand{\cvjobtitle}[1]{\renewcommand{\cvjobtitle}{#1}}
-\newcommand{\aboutme}[2]{\setboolean{cv@aboutme}{true}\renewcommand{\aboutme}{%
-\profilesection{#1}
-\begin{justify}%
-#2%
-\end{justify}%
-}}
-\newcommand{\interest}[2]{\setboolean{cv@interest}{true}\renewcommand{\interest}{%
-\profilesection{#1}
-\begin{justify}%
-\interestList{#2}%
-\end{justify}%
-}}
-\newcommand{\profile}[2]{\setboolean{cv@profile}{true}\renewcommand{\profile}{%
-\profilesection{#1}
-\begin{justify}%
-#2%
-\end{justify}%
-}}
-
-% Command for printing the contact information icons
-\newcommand*\icon[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1pt, fill=white,mainblue,text=black] (char) {#1};}}
-
-% Command for printing skill progress bars
-% \newcommand\skills[1]{ 
-% 	\renewcommand{\skills}{
-% 		\begin{tikzpicture}
-% 			\foreach [count=\i] \x/\y in {#1}{
-% 				\draw[fill=maingray,maingray] (0,-\i) rectangle (6,-\i+0.4);
-% 				\draw[fill=white,mainblue](0,-\i) rectangle (1.2*\y,-\i+0.4);
-% 				\node [above right] at (0,-\i+0.4) {\x};
-% 				\foreach \z in {0,1,2,...,10}
-%                 {
-% 				    \coordinate (A\z) at ($(0,-\i)+(1.2*\z*0.5cm,0)$) {};
-% 				    \ifodd\z
-%                         \draw[white] ($(A\z)$) -- ($(A\z)+(0,2.5pt)$);
-%                     \else
-%                         \draw[white] ($(A\z)$) -- ($(A\z)+(0,5pt)$);
-%                     \fi
-%                 }
-% 			}
-% 		\end{tikzpicture}
-% 	}
-% }
-
-% % Command for printing skills text
-% \newcommand\skillstext[1]{ 
-% 	\renewcommand{\skillstext}{
-% 		\begin{flushleft}
-% 			\foreach [count=\i] \x/\y in {#1}{ 
-% 				\x$ \star $\y
-% 			}
-% 		\end{flushleft}
-% 	}
-% }
-
-\def\timeline#1#2#3#4#5{
-    \begin{tabular}[c]{@{}l@{}}
-        \begin{tikzpicture}[every node/.style={inner sep=0,outer sep=0}]
-            \node [below] at (0,-0.1) {#4};
-            \path [bottom color=#2,top color=#3] (-0.1,0) rectangle (0.1,#1-1) ;
-            \node [above] at (0,#1-0.9) {#5};
-        \end{tikzpicture}
-    \end{tabular}
-}
-
-%----------------------------------------------------------------------------------------
-%	 SIDEBAR LAYOUT
-%----------------------------------------------------------------------------------------
-
-\newcommand{\makeprofile}{
-	\begin{tikzpicture}[remember picture,overlay]
-   		\node [rectangle, fill=sidecolor, anchor=north, minimum width=\paperwidth, minimum height=13cm] (box) at (9cm,5.5cm){};
-	\end{tikzpicture}
-
-	%------------------------------------------------
-
-	% Profile picture (left)
-	\begin{textblock*}{5.5cm}(1.0cm, 1.8cm)
-		\ifthenelse{\equal{\profilepic}{}}{}{%
-			\begin{tikzpicture}[x=\imagescale,y=-\imagescale]
-				\clip (600/2, 640/2) circle (600/2);
-				\node[anchor=north west, inner sep=0pt, outer sep=0pt] at (0,0) {\includegraphics[width=\imagewidth]{\profilepic}};
+\newcommand{\makeprofile}{%
+	\ifthenelse{\equal{\@profilepic}{}}{%
+		% Clean full-width executive banner (no photo — recommended for US/UK/AI labs)
+		\vspace*{-\dimexpr 1.10cm + \topskip\relax}%
+		\vbox to 3.70cm{%
+			\vfill
+			\noindent
+			\begin{tikzpicture}[remember picture,overlay]
+				\node[rectangle, fill=cvbanner, anchor=north, minimum width=\paperwidth, minimum height=3.70cm] at (current page.north) {};
 			\end{tikzpicture}%
-		}
-	\end{textblock*}
-
-	% Name and Job Title (center)
-	\begin{textblock*}{6.8cm}(7.0cm, 2.6cm)
-		{\Huge\color{mainblue}\cvname}\\[0.6em]
-		{\Large\color{black!80}\cvjobtitle}
-	\end{textblock*}
-
-	% Contact details (right)
-	\begin{textblock*}{6.5cm}(14.0cm, 1.6cm)
-		\renewcommand{\arraystretch}{1.5}
-		\begin{tabular}{@{}c @{\hskip 0.35cm}l@{}}
-			\ifthenelse{\equal{\cvdate}{}}{}{\textsc{\large\icon{\faInfoCircle}}} & \cvdate\\
-			\ifthenelse{\equal{\cvaddress}{}}{}{\textsc{\large\icon{\faGlobe}}} & \parbox[t]{5.5cm}{\cvaddress}\\
-			\ifthenelse{\equal{\cvnumberphone}{}}{}{\textsc{\large\icon{\faPhone}}} & \cvnumberphone\\
-			\ifthenelse{\equal{\cvsite}{}}{}{\textsc{\large\icon{\faUser}}} & \href{\cvsite}{\cvsite}\\
-			\ifthenelse{\equal{\cvmail}{}}{}{\textsc{\large\icon{\faAt}}} & \parbox[t]{5.5cm}{\href{mailto:\cvmail}{\cvmail}}\\
-			\ifthenelse{\equal{\cvgithub}{}}{}{\textsc{\large\icon{\faGithub}}} & \href{https://www.github.com/\cvgithub}{\cvgithub}\\
-			\ifthenelse{\equal{\cvlinkedin}{}}{}{\textsc{\large\icon{\faLinkedin}}} & \href{https://www.linkedin.com/in/\cvlinkedin}{\cvlinkedin}
-		\end{tabular}
-	\end{textblock*}
+			\begin{minipage}[c]{10.65cm}
+				\raggedright
+				{\fontsize{23pt}{24.5pt}\selectfont\bfseries\color{white}\@cvname}\\[0.38em]
+				{\fontsize{10.5pt}{13pt}\selectfont\bfseries\color{cvtitleblue}\@cvjobtitle}%
+				\ifthenelse{\equal{\@cvsubtitle}{}}{}{\\[0.38em]{\fontsize{8.2pt}{11pt}\selectfont\color{cvsubtext}\@cvsubtitle}}
+			\end{minipage}%
+			\hfill
+			\begin{minipage}[c]{7.15cm}
+				\raggedleft
+				\@contacttable
+			\end{minipage}%
+			\vfill
+		}%
+		\par\vspace{0.25cm}%
+	}{%
+		% Optional 3-column banner with circular photo (for EU/academic applications)
+		\vspace*{-\dimexpr 1.10cm + \topskip\relax}%
+		\vbox to 4.45cm{%
+			\vfill
+			\noindent
+			\begin{tikzpicture}[remember picture,overlay]
+				\node[rectangle, fill=cvbanner, anchor=north, minimum width=\paperwidth, minimum height=4.45cm] at (current page.north) {};
+			\end{tikzpicture}%
+			\begin{minipage}[c]{3.7cm}
+				\begin{tikzpicture}[x=\imagescale,y=-\imagescale]
+					\clip (600/2, 640/2) circle (600/2);
+					\node[anchor=north west, inner sep=0pt, outer sep=0pt] at (0,0) {\includegraphics[width=\imagewidth]{\@profilepic}};
+				\end{tikzpicture}%
+			\end{minipage}%
+			\hspace{0.30cm}%
+			\begin{minipage}[c]{6.65cm}
+				\raggedright
+				{\fontsize{21pt}{23pt}\selectfont\bfseries\color{white}\@cvname}\\[0.38em]
+				{\fontsize{10pt}{12.5pt}\selectfont\bfseries\color{cvtitleblue}\@cvjobtitle}%
+				\ifthenelse{\equal{\@cvsubtitle}{}}{}{\\[0.35em]{\fontsize{8.2pt}{11pt}\selectfont\color{cvsubtext}\@cvsubtitle}}
+			\end{minipage}%
+			\hfill
+			\begin{minipage}[c]{7.15cm}
+				\raggedleft
+				\@contacttable
+			\end{minipage}%
+			\vfill
+		}%
+		\par\vspace{0.22cm}%
+	}%
 }
 
 %----------------------------------------------------------------------------------------
-%	 COLOURED SECTION TITLE BOX
+%	 SECTION HEADINGS
 %----------------------------------------------------------------------------------------
 
-% Command to create the rounded boxes around the first three letters of section titles
-% \newcommand*\round[2]{%
-% 	\tikz[baseline=(char.base)]\node[anchor=north west, draw,rectangle, rounded corners, inner sep=1.6pt, minimum size=5.5mm, text height=3.6mm, fill=#2,#2,text=white](char){#1};%
-% }
-
-% \newcounter{colorCounter}
-% \newcommand{\sectioncolor}[1]{%
-% 	{%
-% 		\round{#1}{
-% 			\ifcase\value{colorCounter}%
-% 			maingray\or%
-%  			maingray\or%
-% 			maingray\else%
-% 			maingray\fi%
-% 		}%
-% 	}%
-% 	\stepcounter{colorCounter}%
-% }
-
-\renewcommand{\section}[1]{
-	{%
-		\color{white}%
-		% \Large\sectioncolor{#1}%
-		\Large{#1}%
-	}
+\renewcommand{\section}[1]{%
+	\par\vspace{0.34em}%
+	{\fontsize{10.6pt}{12pt}\selectfont\bfseries\color{cvnavy}\MakeUppercase{#1}}\\[-0.40em]%
+	{\color{cvrule}\rule{\linewidth}{0.75pt}}\par\vspace{0.14em}%
 }
 
-\renewcommand{\subsection}[1]{
-	\par\vspace{.5\parskip}{%
-		\large\color{gray} #1%
-	}
-	\par\vspace{.25\parskip}%
+\renewcommand{\subsection}[1]{%
+	\par\vspace{0.24em}%
+	{\fontsize{9.2pt}{11pt}\selectfont\bfseries\color{cvmuted}\MakeUppercase{#1}}%
+	\par\vspace{0.16em}%
 }
 
 %----------------------------------------------------------------------------------------
-%	 LONG LIST ENVIRONMENT
+%	 TIMELINE LIST ENVIRONMENT (EXPERIENCE & EDUCATION)
 %----------------------------------------------------------------------------------------
 
 \setlength{\tabcolsep}{0pt}
 
-% New environment for the long list
 \newenvironment{twenty}{%
-	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll}
+	\begin{tabular}{@{}p{2.30cm}@{\hspace{0.35cm}}p{15.45cm}@{}}
 }{%
-	\end{tabular*}
-}
-
-\newcommand{\twentyitemtime}[7]{%
-    &
-	\sbox{\mybox}{\parbox[]{0.805\textwidth}{%
-		\textbf{#5}%
-		\hfill%
-		{\footnotesize#6}\\%
-		#7\vspace{\parsep}
-	}}\pgfmathparse{0.0351459804*(\ht\mybox+\dp\mybox)}\global\let\pheight\pgfmathresult%
-	\pgfmathparse{0.0351459804*(\dp\mybox)-0.1}\global\let\pshift\pgfmathresult\\[-2ex]
-
-    
-	\raisebox{-\pshift cm}{
-	    \timeline{\pheight}{#1}{#2}{#3}{#4}
-	}
-	&
-	\parbox[t]{0.805\textwidth}{%
-		\textbf{#5}%
-		\hfill%
-		{\footnotesize#6}\\%
-		#7\vspace{\parsep}
-	}\\
+	\end{tabular}%
 }
 
 \newcommand{\twentyitem}[4]{%
-	#1
-	&
-	\parbox[t]{0.805\textwidth}{%
-		\textbf{#2}%
+	\parbox[t]{2.30cm}{\raggedright\small\color{cvmuted}#1}%
+	&%
+	\parbox[t]{15.45cm}{%
+		\raggedright
+		{\bfseries\color{cvheading}#2}%
 		\hfill%
-		{\footnotesize#3}\\%
-		#4\vspace{\parsep}
-	}\\
-}
-
-\newcommand{\twentyactualitemtime}[7]{%
-    &
-	\sbox{\mybox}{\parbox[]{0.805\textwidth}{%
-		\bf#5 \mdseries%
-		\hfill%
-		{\footnotesize#6}\\%
-		#7\vspace{\parsep}
-	}}\pgfmathparse{0.0351459804*(\ht\mybox+\dp\mybox)}\global\let\pheight\pgfmathresult%
-	\pgfmathparse{0.0351459804*(\dp\mybox)-0.1}\global\let\pshift\pgfmathresult\\[-2ex]
-
-	\raisebox{-\pshift cm}{
-	    \timeline{\pheight}{#1}{#2}{#3}{#4}
-	}
-	&
-	\parbox[t]{0.805\textwidth}{%
-		\bf#5 \mdseries%
-		\hfill%
-		{\footnotesize#6}\\%
-		#7\vspace{\parsep}
-	}\\
-}
-
-\newcommand{\twentyactualitem}[4]{%
-	\bf#1 \mdseries%
-	&
-	\parbox[t]{0.805\textwidth}{%
-		\bf#2 \mdseries%
-		\hfill%
-		{\footnotesize#3}\\%
-		#4\vspace{\parsep}%
+		{\footnotesize\color{cvmuted}#3}\\[0.12em]%
+		#4\vspace{0.28em}%
 	}\\
 }
 
 %----------------------------------------------------------------------------------------
-%	 SMALL LIST ENVIRONMENT
+%	 PUBLICATIONS & PREPRINTS LIST ENVIRONMENT
 %----------------------------------------------------------------------------------------
 
-\setlength{\tabcolsep}{0pt}
-
-% New environment for the small list
 \newenvironment{twentyshort}{%
-	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll}
+	\begin{tabular}{@{}>{\raggedright\small\leavevmode\color{cvmuted}}p{1.15cm}@{\hspace{0.30cm}}>{\raggedright}p{16.65cm}@{}}
 }{%
-	\end{tabular*}
+	\end{tabular}%
 }
 
 \newcommand{\twentyitemshort}[2]{%
-	#1&\parbox[t]{0.83\textwidth}{%
-		\textbf{#2}%
-	}\\
+	#1 & #2\vspace{0.44em}\tabularnewline
 }
 
 %----------------------------------------------------------------------------------------
-%	 MARGINS AND LINKS
+%	 HYPERREF
 %----------------------------------------------------------------------------------------
 
-\RequirePackage[left=1.5cm,top=1.5cm,right=1.5cm,bottom=0.2cm,nohead,nofoot]{geometry}
-
 \RequirePackage[%
-  backref,%
   pdftex,%
   colorlinks=true,%
   bookmarksopen=true,%
   breaklinks=true,%
-  linkcolor=black,% blue
-  anchorcolor=black,%
-  citecolor=black,% cyan
-  urlcolor=black,% red
+  linkcolor=cvlink,%
+  anchorcolor=cvlink,%
+  citecolor=cvlink,%
+  urlcolor=cvlink,%
   bookmarksnumbered=false%
 ]{hyperref}
